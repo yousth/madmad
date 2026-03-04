@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conversor de Monedas - MAD</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 900px; margin: 2rem auto; padding: 1rem; }
+        header { text-align: center; }
+        form { display: grid; gap: 0.5rem; max-width: 420px; margin: 1rem auto; }
+        label { font-weight: bold; }
+        input[type="text"], input[type="number"] { padding: 0.5rem; font-size: 1rem; }
+        button { padding: 0.6rem 1rem; font-size: 1rem; }
+        .resultado { background:#f7f7f7; padding:1rem; border-radius:6px; margin-top:1rem; }
+        .error { color: #a00; }
+        img.logo { max-width: 100%; height: auto; display:block; margin: 0 auto 1rem; }
+    </style>
+    <meta name="robots" content="noindex">
+</head>
+<body>
+    <header>
+        <img class="logo" src="https://litografiaromero.es/wp-content/uploads/2018/05/MAD.png" alt="MAD">
+        <h1>Conversor de Monedas - MAD</h1>
+        <p>Convierte entre monedas usando datos de ExchangeRate API.</p>
+    </header>
+
+    <main>
+        {% if error %}
+            <div class="error">{{ error }}</div>
+        {% endif %}
+
+        <form method="post">
+            <label for="cantidad">Cantidad</label>
+            <input id="cantidad" name="cantidad" type="number" step="any" required value="{{ resultado.cantidad if resultado }}">
+
+            <label for="origen">Moneda origen (ej: USD)</label>
+            <input id="origen" name="origen" type="text" maxlength="3" required value="{{ resultado.origen if resultado else 'USD' }}">
+
+            <label for="destino">Moneda destino (ej: EUR)</label>
+            <input id="destino" name="destino" type="text" maxlength="3" required value="{{ resultado.destino if resultado else 'EUR' }}">
+
+            <button type="submit">Convertir</button>
+        </form>
+
+        {% if resultado %}
+            <div class="resultado">
+                <strong>{{ resultado.cantidad }} {{ resultado.origen }}</strong> =
+                <strong>{{ '%.2f'|format(resultado.valor) }} {{ resultado.destino }}</strong>
+            </div>
+        {% endif %}
+    </main>
+
+    <footer style="text-align:center; margin-top:2rem; font-size:0.9rem; color:#666;">
+        <p>Hecho con Flask • Datos: exchangerate-api.com</p>
+    </footer>
+</body>
+</html>
